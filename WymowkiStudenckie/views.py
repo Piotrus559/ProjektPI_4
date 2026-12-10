@@ -2,6 +2,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from .models import Wymowka
 from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth.decorators import login_required
 
 def index(request):
     return render(request, 'WymowkiStudenckie/index.html')
@@ -81,5 +82,8 @@ def profil(request):
 
     return render(request, "WymowkiStudenckie/profil.html")
 
+@login_required
 def moje_wymowki(request):
-    return render(request, 'WymowkiStudenckie/moje_wymowki.html')
+    wymowki = Wymowka.objects.filter(Autor=request.user)
+
+    return render(request, 'WymowkiStudenckie/moje_wymowki.html', {"wymowkas": wymowki})
