@@ -1,11 +1,26 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
+from .models import Wymowka
 from django.contrib.auth import authenticate, login, logout
 
 def index(request):
     return render(request, 'WymowkiStudenckie/index.html')
 
 def DodajWymowke(request):
+    if request.method == "POST":
+        if not request.user.is_authenticated:
+            return render(request, "WymowkiStudenckie/dodaj_wymowke.html")
+        tresc_wymowki = request.POST.get("tresc-wymowki")
+
+        Wymowka.objects.create(
+            Tresc = tresc_wymowki,
+            Ocena = 0,
+            IloscOcen = 0,
+            Autor = request.user
+        )
+        redirect("index")
+        
+
     return render(request, "WymowkiStudenckie/dodaj_wymowke.html")
 
 def Ranking(request):

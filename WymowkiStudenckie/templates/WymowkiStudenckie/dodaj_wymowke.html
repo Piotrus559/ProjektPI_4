@@ -37,7 +37,8 @@
 
         <!-- Karta zawierająca formularz dodawania wymówki -->
         <div class="karta-wymowki">
-            <form>
+            <form method="post">
+                {% csrf_token %}
                 <!-- Etykieta pola tekstowego -->
                 <label for="tresc-wymowki">Treść wymówki:</label>
 
