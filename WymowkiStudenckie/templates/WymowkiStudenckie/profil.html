@@ -54,16 +54,9 @@
                 Moje wymówki
             </a>
 
-            {% comment %}
-            do późniejszej podmiany przycisku wylogowania
-            <form method="post" action="{% url 'wylogowanie' %}" class="formularz-wylogowania">
+            <form method="post">
                 {% csrf_token %}
                 <button type="submit">Wyloguj się</button>
-            </form>
-            {% endcomment %}
-
-            <form class="formularz-wylogowania">
-                <button type="button">Wyloguj się</button>
             </form>
 
         </div>
