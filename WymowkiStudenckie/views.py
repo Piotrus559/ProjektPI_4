@@ -17,3 +17,6 @@ def rejestracja(request):
 
 def profil(request):
     return render(request, "WymowkiStudenckie/profil.html")
+
+def moje_wymowki(request):
+    return render(request, 'WymowkiStudenckie/moje_wymowki.html')

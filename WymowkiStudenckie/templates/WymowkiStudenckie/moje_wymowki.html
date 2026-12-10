@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moje wymówki - Wymówki Studenckie</title>
+    <link rel="stylesheet" href="{% static 'WymowkiStudenckie/style.css' %}">
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Wymówki Studenckie 🎓</h1>
+        <p>Generator wymówek dla studentów</p>
+
+        <nav>
+            <a href="{% url 'index' %}">Strona główna</a>
+            <a href="{% url 'DodajWymowke' %}">Dodaj wymówkę</a>
+            <a href="{% url 'Ranking' %}">Ranking</a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'profil' %}">Mój profil</a>
+            {% else %}
+                <a href="{% url 'logowanie' %}">Logowanie</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        <h2>📋 Moje wymówki</h2>
+        <p>Tutaj znajdziesz wymówki dodane przez siebie.</p>
+
+        <div class="karta-profilu">
+
+            <div class="lista-moich-wymowek">
+                {% for wymowka in wymowki %}
+                    <div class="karta-wymowki">
+                        <p>{{ wymowka.tekst }}</p>
+                    </div>
+                {% empty %}
+                    <p class="brak-wymowek">
+                        Nie masz jeszcze żadnych dodanych wymówek.
+                    </p>
+                {% endfor %}
+            </div>
+
+            <a href="{% url 'profil' %}" class="przycisk-moje-wymowki">
+                Wróć do profilu
+            </a>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>Wymówki Studenckie / projekt PI / 2026</p>
+    </footer>
+
+</body>
+</html>

@@ -352,3 +352,67 @@ nav a:hover {
 .formularz-wylogowania button {
     margin-top: 0;
 }
+
+.przycisk-moje-wymowki {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 14px 35px;
+    background-color: #7562d9;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.przycisk-moje-wymowki:hover {
+    background-color: #604bbd;
+}
+
+.przycisk-moje-wymowki {
+    display: block;
+    width: fit-content;
+    margin: 20px auto;
+    padding: 14px 35px;
+    background-color: #7562d9;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.przycisk-moje-wymowki:hover {
+    background-color: #604bbd;
+    color: white;
+}
+
+/* Podstrona Moje wymówki */
+
+.lista-moich-wymowek {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.brak-wymowek {
+    text-align: center;
+    color: #202c48;
+    font-size: 18px;
+    padding: 25px 10px;
+}
+
+.lista-moich-wymowek .karta-wymowki {
+    background-color: #f5f3fc;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.lista-moich-wymowek .karta-wymowki p {
+    margin: 0;
+    line-height: 1.6;
+}

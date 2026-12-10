@@ -8,4 +8,5 @@ urlpatterns = [
     path('logowanie/', views.logowanie, name="logowanie"),
     path('rejestracja/', views.rejestracja, name="rejestracja"),
     path('profil/', views.profil, name="profil"),
+    path('moje-wymowki/', views.moje_wymowki, name='moje_wymowki'),
 ]

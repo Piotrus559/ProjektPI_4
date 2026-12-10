@@ -50,6 +50,10 @@
                 <span>{{ user.date_joined|date:"d.m.Y" }}</span>
             </div>
 
+            <a href="{% url 'moje_wymowki' %}" class="przycisk-moje-wymowki">
+                Moje wymówki
+            </a>
+
             {% comment %}
             do późniejszej podmiany przycisku wylogowania
             <form method="post" action="{% url 'wylogowanie' %}" class="formularz-wylogowania">
